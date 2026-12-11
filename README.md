@@ -45,8 +45,6 @@ aws s3 ls s3://geetha-linux-backup-2026/linux-backups/
 
 ## Restore Testing
 
-## Restore Testing
-
 ### Step 1 – Create Restore Directory
 
 ```bash
