@@ -24,13 +24,7 @@ to Amazon S3 using Bash scripting and AWS CLI.
 - Local backup cleanup
 
 ## Architecture
-Linux EC2 Server
-       |
-   Bash Script
-       |
-   AWS CLI
-       |
-   Amazon S3
+Linux EC2 Instance → Bash Backup Script → Tar/Gzip Compression → AWS CLI → Amazon S3 → Cron Scheduler
 
 ## Execution
 
