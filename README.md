@@ -28,25 +28,68 @@ Linux EC2 Instance → Bash Backup Script → Tar/Gzip Compression → AWS CLI �
 
 ## Execution
 
+Make the backup script executable:
+
+```bash
 chmod +x scripts/backup.sh
+```
 
+Run the backup script:
+
+```bash
 ./scripts/backup.sh
-
+```
 ## Backup Verification
 
 aws s3 ls s3://geetha-linux-backup-2026/linux-backups/
 
 ## Restore Testing
 
+## Restore Testing
+
+### Step 1 – Create Restore Directory
+
+```bash
 mkdir -p ~/restore-test
+```
 
-aws s3 cp s3://geetha-linux-backup-2026/linux-backups/ \
-~/restore-test/ --recursive
+### Step 2 – Download Backup from S3
+
+```bash
+aws s3 cp s3://geetha-linux-backup-2026/linux-backups/ ~/restore-test/ --recursive
+```
+
+### Step 3 – Check Backup File
+
+```bash
 cd ~/restore-test
-
 ls -lh
+```
 
-tar -xzf backup-file.tar.gz
+### Step 4 – Verify Backup Archive
+
+```bash
+tar -tzf linux-backup.tar.gz
+```
+
+### Step 5 – Extract Backup
+
+```bash
+tar -xzf linux-backup.tar.gz
+```
+
+### Step 6 – Verify Restored Files
+
+```bash
+ls -R
+cat data/file1.txt
+cat data/file2.txt
+cat data/file3.txt
+```
+
+### Restore Result
+
+Successfully downloaded and extracted the backup from Amazon S3. Verified all three restored text files and their contents.
 
 ## Author
 Geetha V
