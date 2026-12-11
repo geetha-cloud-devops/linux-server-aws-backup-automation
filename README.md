@@ -54,4 +54,5 @@ Geetha V
 
 
 ## Project Status
-Completed - Practical testing required.
+
+Completed - Backup upload, download, restore and recovery testing successfully verified.
