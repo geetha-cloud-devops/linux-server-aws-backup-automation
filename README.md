@@ -37,8 +37,11 @@ chmod +x scripts/backup.sh
 aws s3 ls s3://geetha-linux-backup-2026/linux-backups/
 
 ## Restore Testing
-Download the backup archive from S3
-and extract it to verify data recovery.
+
+mkdir -p ~/restore-test
+
+aws s3 cp s3://geetha-linux-backup-2026/linux-backups/ \
+~/restore-test/ --recursive
 
 ## Author
 Geetha V
