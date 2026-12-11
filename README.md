@@ -42,6 +42,11 @@ mkdir -p ~/restore-test
 
 aws s3 cp s3://geetha-linux-backup-2026/linux-backups/ \
 ~/restore-test/ --recursive
+cd ~/restore-test
+
+ls -lh
+
+tar -xzf backup-file.tar.gz
 
 ## Author
 Geetha V
