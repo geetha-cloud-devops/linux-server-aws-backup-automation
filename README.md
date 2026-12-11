@@ -34,7 +34,7 @@ chmod +x scripts/backup.sh
 
 ## Backup Verification
 
-aws s3 ls s3://YOUR_BUCKET_NAME/linux-backups/
+aws s3 ls s3://geetha-linux-backup-2026/linux-backups/
 
 ## Restore Testing
 Download the backup archive from S3
